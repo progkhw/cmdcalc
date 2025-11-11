@@ -1,4 +1,5 @@
 #include <stdio.h>
+#include <stdlib.h>
 #include "function.h"
 
 int arifOperation(int num1, int num2, char operation)
@@ -25,4 +26,24 @@ int arifOperation(int num1, int num2, char operation)
 	}
 	
 	return ans;
+}
+
+void printAns(int* array, int size)
+{
+	for (int i = 0; i < size; ++i)
+	{
+		printf("Ответ №%i: %i\n", i + 1, array[i]);
+	}
+}
+
+void printResStr(int* array, int size, int deshifr)
+{
+	printf("Результирующая строка: ");
+
+	for (int i = 0; i < size; ++i)
+	{
+		printf("%c", array[i] - deshifr);
+	}
+
+	printf("\n");
 }

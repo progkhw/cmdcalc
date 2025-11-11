@@ -5,7 +5,7 @@
 
 int main(int argc, char** argv)
 {
-	int kolvo = argc - 1;
+	int kolvo = argc - 3;
 	int lenMass = kolvo / 3;
 
 	int* massAns = calloc(lenMass, sizeof(int));
@@ -19,11 +19,8 @@ int main(int argc, char** argv)
 		massAns[i / 3] = arifOperation(a, b, oper);
 	}
 
-	for (int i = 0; i < lenMass; ++i)
-	{
-		printf("%i ", massAns[i]);
-	}
-	printf("\n");
+	printAns(&massAns[0], lenMass);
+	printResStr(&massAns[0], lenMass, atoi(argv[argc - 1]));
 
 	free(massAns);
 	return 0;
