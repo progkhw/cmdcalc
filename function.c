@@ -1,5 +1,7 @@
 #include <stdio.h>
 #include <stdlib.h>
+#include <string.h>
+#include <ctype.h>
 #include "function.h"
 
 int arifOperation(int num1, int num2, char operation)
@@ -46,4 +48,25 @@ void printResStr(int* array, int size, int deshifr)
 	}
 
 	printf("\n");
+}
+
+int isNum(const char* str)
+{
+	for (int i = 0; i != strlen(str); ++i)
+	{
+		if (!isdigit(str[i]))
+		{
+			return 1;
+		}
+	}
+	return 0;
+}
+
+int isValidOper(const char* str)
+{
+	if (strcmp(str, "+") == 0 || strcmp(str, "-") == 0 || strcmp(str, "*") == 0 || strcmp(str, "%") == 0)
+	{
+		return 0;
+	}
+	return 1;
 }
