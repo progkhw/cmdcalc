@@ -52,7 +52,23 @@ void printResStr(int* array, int size, int deshifr)
 
 int isNum(const char* str)
 {
-	for (int i = 0; i != strlen(str); ++i)
+	if (str == NULL || *str == '\0')
+	{
+		return 1;
+	}
+
+	int i = 0;
+
+	if (str[i] == '+' || str[i] == '-')
+	{
+		i += 1;
+		if (str[i] == '\0')
+		{
+			return 1;
+		}
+	}
+
+	for (i; i != strlen(str); ++i)
 	{
 		if (!isdigit(str[i]))
 		{

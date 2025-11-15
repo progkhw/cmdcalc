@@ -62,6 +62,7 @@ int main(int argc, char** argv)
 		}
 	}
 
+	int key = atoi(argv[argc - 1]);
 	int* massAns = calloc(lenMass, sizeof(int));
 	if (massAns == NULL)
 	{
@@ -78,8 +79,16 @@ int main(int argc, char** argv)
 		massAns[i / 3] = arifOperation(a, b, oper);
 	}
 
+	for (int i = 0; i < lenMass; ++i)
+	{
+		if (massAns[i] > 127 || massAns[i] < 0 || massAns[i] - key < 0 || massAns[i] - key > 127)
+		{
+			printf("Предупреждение: символ выходит за рамки ASCII таблицы.\n");
+		}
+	}
+
 	printAns(&massAns[0], lenMass);
-	printResStr(&massAns[0], lenMass, atoi(argv[argc - 1]));
+	printResStr(&massAns[0], lenMass, key);
 
 	free(massAns);
 	return 0;
