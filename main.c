@@ -79,11 +79,13 @@ int main(int argc, char** argv)
 		massAns[i / 3] = arifOperation(a, b, oper);
 	}
 
+    int flag = 1;
 	for (int i = 0; i < lenMass; ++i)
 	{
-		if (massAns[i] > 127 || massAns[i] < 0 || massAns[i] - key < 0 || massAns[i] - key > 127)
+		if ((massAns[i] > 127 || massAns[i] < 0 || massAns[i] - key < 0 || massAns[i] - key > 127) && flag == 1)
 		{
 			printf("Предупреждение: символ выходит за рамки ASCII таблицы.\n");
+            flag = 0;
 		}
 	}
 
